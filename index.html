@@ -640,7 +640,7 @@
             <h3>2. Beförderungsauswahl</h3>
             <p>Das Innenministerium veröffentlicht jeden Monat, wer bei zu wenigen freien Haushaltsstellen noch zum Zug kommt. Auch wer die Bewährungszeit schon erfüllt hat, wird nur befördert, wenn er die Auswahlkriterien erfüllt. Das jeweils nächste Kriterium gilt nur für diejenigen, die exakt die Mindestpunktzahl des vorherigen Kriteriums erreicht haben. Wer darüber liegt, muss die weiteren Hürden nicht nehmen. Wer darunter liegt, kann auch beim Erfüllen der restlichen Kriterien nicht befördert werden.</p>
             <p>Die Reihenfolge ist: Gesamturteil der Beurteilung 2026, Summe der fünf doppelt gewichteten Einzelmerkmale, Gesamturteil der Beurteilung 2023, dann die sonstige Voraussetzung. Schwerbehinderung oder die in der Tabelle genannte Dienstzeit ersetzen einander. Steht dort „und“, müssen beide Dienstzeiten erreicht sein; bei zwei getrennten Stufen gilt die allgemeine Dienstzeit nur bei exakt gleicher Dienstzeit im Besoldungsamt. Steht „oder“, genügt eine davon.</p>
-            <p>Für künftige Monate nimmt das Tool den Stichtag mit demselben Abstand zum Oktober der Beurteilung aus dem vorherigen Zyklus. Oktober 2027 wird also an Oktober 2024 gemessen, Januar 2027 an Januar 2024. Der Januar 2027 (wird stetig aktualisiert) ist der letzte eingetragene Stichtag.</p>
+            <p>Für künftige Monate nimmt das Tool den Stichtag mit demselben Abstand zum Oktober der Beurteilung aus dem vorherigen Zyklus. Oktober 2027 wird also an Oktober 2024 gemessen, März 2027 an März 2024. Der Februar 2027 (wird stetig aktualisiert) ist der letzte eingetragene Stichtag.</p>
           </div>
         </div>
         <h3 style="margin-top:16px">Gesamturteil der bekannten Stichtage</h3>
@@ -884,8 +884,8 @@
         <p>Die Berechnungen in diesem Tool stützen sich auf diese Grundlagen:</p>
         <ul>
           <li>Beförderungsrichtlinien vom 21.&nbsp;Juli 2026, für die Bewährungszeiten.</li>
-          <li>Veröffentlichte Beförderungsauswahl für A&nbsp;9 mit Amtszulage, September 2023 bis Januar 2027.</li>
-          <li>Veröffentlichte Beförderungsauswahl für A&nbsp;10 und A&nbsp;11 der zweiten Qualifikationsebene, Dezember 2026 bis Januar 2027.</li>
+          <li>Veröffentlichte Beförderungsauswahl für A&nbsp;9 mit Amtszulage, September 2023 bis Februar 2027.</li>
+          <li>Veröffentlichte Beförderungsauswahl für A&nbsp;10 und A&nbsp;11 der zweiten Qualifikationsebene, Dezember 2026 bis Februar 2027.</li>
         </ul>
 
         <h3>1. Haftungsausschluss und wichtige rechtliche Hinweise zur Nutzung</h3>
@@ -931,7 +931,15 @@
       <button class="back" type="button" data-back>← Zur Auswahl</button>
       <article class="card">
         <h2>Versionen</h2>
-        <p class="version-now">Aktuelle Fassung: <strong>Version 2.0</strong>, gültig seit dem 20.&nbsp;November 2026.</p>
+        <p class="version-now">Aktuelle Fassung: <strong>Version 2.1</strong>, gültig seit dem 17.&nbsp;Dezember 2026.</p>
+
+        <section class="version">
+          <p class="version-meta"><span class="num">Version 2.1</span><span class="since">seit dem 17. Dezember 2026</span></p>
+          <ul>
+            <li>Beförderungsauswahl für Februar 2027 bei A&nbsp;9 mit Amtszulage sowie bei A&nbsp;10 und A&nbsp;11 der zweiten Qualifikationsebene ergänzt.</li>
+            <li>Bei A&nbsp;10 und A&nbsp;11 (2.&nbsp;QE) bleiben die Zusatzfelder (Schwerbehinderung bzw. allgemeiner Dienstzeitbeginn) für Stichtage mit dieser Hürde auch dann verfügbar, wenn der neueste Stichtag (Februar 2027) ohne diese Einschränkung auskommt.</li>
+          </ul>
+        </section>
 
         <section class="version">
           <p class="version-meta"><span class="num">Version 2.0</span><span class="since">seit dem 20. November 2026</span></p>
@@ -1059,7 +1067,7 @@
 </main>
 <footer class="site">
   <p>Personalrat Schwaben Nord. Erstellt von © Nowadnick.</p>
-  <p><a href="#impressum">Impressum und Datenschutz</a> · <a href="#versionen">Version 2.0</a> · Stand: 20.11.2026</p>
+  <p><a href="#impressum">Impressum und Datenschutz</a> · <a href="#versionen">Version 2.1</a> · Stand: 17.12.2026</p>
 </footer>
 
 <script>
@@ -1214,6 +1222,18 @@ const PATHS = [
         hasSonst: true,
         sonstMinAmtMonths: 54,
         sonstMinAllgMonths: 268
+      },
+      {
+        date: "2027-02-01",
+        dateLabel: "1. Februar 2027",
+        gu: 11,
+        einzel: 57,
+        rw: 9,
+        rwYear: 2023,
+        statusAmt: "A 9 mit Amtszulage",
+        faehig: 58,
+        befoerdert: 20,
+        hasSonst: false
       }
     ]
   },
@@ -1269,6 +1289,18 @@ const PATHS = [
         befoerdert: 40,
         hasSonst: true,
         sonstMinAmtMonths: 67
+      },
+      {
+        date: "2027-02-01",
+        dateLabel: "1. Februar 2027",
+        gu: 10,
+        einzel: 51,
+        rw: 10,
+        rwYear: 2023,
+        statusAmt: "A 10",
+        faehig: 47,
+        befoerdert: 38,
+        hasSonst: false
       }
     ]
   },
@@ -2021,17 +2053,23 @@ function applyPath(path) {
   $("s-auswahl-box").hidden = !hasAuswahl;
   $("s-auswahl-table-box").hidden = !hasAuswahl;
   if (hasAuswahl) {
+    const ausList = getAuswahlList(eff);
+    const latestSonst = [...ausList].reverse().find((a) => a.hasSonst) || null;
+    const latestAllg = [...ausList].reverse().find((a) => a.sonstMinAllgMonths) || null;
     $("s-auswahl-desc").textContent = eff.auswahl.desc || eff.auswahlDesc || "";
-    $("s-a10-sonst").hidden = !eff.auswahl.hasSonst;
-    if ($("s-sonst-hint")) {
-      $("s-sonst-hint").textContent = "Die Dienstzeit im Amt " + (eff.auswahl.statusAmt || "A 9 mit Amtszulage") + " (sofern nicht schwerbehindert) wird automatisch aus Ihrem oben angegebenen Beförderungsdatum berechnet.";
+    $("s-a10-sonst").hidden = !latestSonst;
+    if (latestSonst && $("s-sonst-hint")) {
+      const baseHint = "Die Dienstzeit im Amt " + (latestSonst.statusAmt || "A 9 mit Amtszulage") + " (sofern nicht schwerbehindert) wird automatisch aus Ihrem oben angegebenen Beförderungsdatum berechnet.";
+      $("s-sonst-hint").textContent = eff.auswahl.hasSonst
+        ? baseHint
+        : baseHint + " Maßgeblich für Stichtage mit dieser Zusatzhürde (zuletzt " + latestSonst.dateLabel + "; zum " + eff.auswahl.dateLabel + " ohne diese Einschränkung).";
     }
     if ($("s-allg-wrap")) {
-      const hasAllg = !!eff.auswahl.sonstMinAllgMonths;
+      const hasAllg = !!latestAllg;
       $("s-allg-wrap").hidden = !hasAllg;
       if (hasAllg && $("s-allg-hint")) {
-        const minAmt = eff.auswahl.sonstMinAmtMonths != null ? eff.auswahl.sonstMinAmtMonths : eff.auswahl.sonstMinA9Months;
-        $("s-allg-hint").textContent = "Nur erforderlich bei Gleichstand auf allen übrigen Auswahlkriterien einschließlich exakt " + minAmt + " Monaten im Amt " + (eff.auswahl.statusAmt || "A 9 mit Amtszulage") + " (Stichtag " + eff.auswahl.dateLabel + ": mindestens " + eff.auswahl.sonstMinAllgMonths + " Monate). Gerechnet wird ab dem Ersten dieses Monats.";
+        const minAmt = latestAllg.sonstMinAmtMonths != null ? latestAllg.sonstMinAmtMonths : latestAllg.sonstMinA9Months;
+        $("s-allg-hint").textContent = "Nur erforderlich bei Gleichstand auf allen übrigen Auswahlkriterien einschließlich exakt " + minAmt + " Monaten im Amt " + (latestAllg.statusAmt || "A 9 mit Amtszulage") + " (Stichtag " + latestAllg.dateLabel + ": mindestens " + latestAllg.sonstMinAllgMonths + " Monate). Gerechnet wird ab dem Ersten dieses Monats.";
       }
     }
     renderSimpleAuswahlTable(eff, null);
@@ -2307,7 +2345,7 @@ function evalSimpleAuswahl(path, input, ausOverride) {
     };
   }
 
-  const [cy, cm] = (aus.date || "2027-01-01").split("-").map(Number);
+  const [cy, cm] = (aus.date || "2027-02-01").split("-").map(Number);
   const cutoffDate = { y: cy, m: cm };
   const minAmt = aus.sonstMinAmtMonths != null ? aus.sonstMinAmtMonths : aus.sonstMinA9Months;
   const minAllg = aus.sonstMinAllgMonths || 0;
@@ -2441,11 +2479,12 @@ function validateSimpleInput(path, input) {
   }
 
   // 3. Allgemeiner Dienstzeitbeginn vs. Beförderungsamt (bei A 10 2. QE)
-  if (eff.auswahl && eff.auswahl.sonstMinAllgMonths && input.start && input.allgStart) {
+  const allgAus = getAuswahlList(eff).slice().reverse().find((a) => a.sonstMinAllgMonths);
+  if (allgAus && input.start && input.allgStart) {
     if (diffMonths(input.allgStart, input.start) < 0) {
       return {
         title: "Allgemeiner Dienstzeitbeginn vs. " + (eff.startShort || "letzte Beförderung"),
-        message: "Der allgemeine Dienstzeitbeginn (" + formatLong(input.allgStart) + ") kann nicht nach der Beförderung in das Amt " + (eff.auswahl.statusAmt || "A 9 mit Amtszulage") + " (" + formatLong(input.start) + ") liegen.",
+        message: "Der allgemeine Dienstzeitbeginn (" + formatLong(input.allgStart) + ") kann nicht nach der Beförderung in das Amt " + (allgAus.statusAmt || "A 9 mit Amtszulage") + " (" + formatLong(input.start) + ") liegen.",
         hint: "Bitte prüfen Sie den allgemeinen Dienstzeitbeginn sowie das Beförderungsdatum."
       };
     }
@@ -2709,7 +2748,7 @@ function show(id, scroll) {
 
 const WARTEZEIT = { 16: 36, 15: 39, 14: 42, 13: 45, 12: 48, 11: 54, 10: 60, 9: 72 };
 
-/** Stichtage September 2023 bis Januar 2027 aus der Tabelle Beförderungsauswahl. */
+/** Stichtage September 2023 bis Februar 2027 aus der Tabelle Beförderungsauswahl. */
 const RAW = [
   ["2023-09-01", 10, 50, 10, 2017, ["a9", 98], 1187, 73],
   ["2023-10-01", 14, 70, 11, 2020, ["a9", 53], 1640, 94],
@@ -2751,7 +2790,8 @@ const RAW = [
   ["2026-10-01", 13, 66, 10, 2023, ["or", 104, 188], 1977, 35],
   ["2026-11-01", 12, 62, 10, 2023, ["a9", 87], 1966, 116],
   ["2026-12-01", 12, 62, 9, 2023, ["a9", 207], 1935, 66],
-  ["2027-01-01", 12, 61, 10, 2023, ["seq", 98, 179], 1887, 53]
+  ["2027-01-01", 12, 61, 10, 2023, ["seq", 98, 179], 1887, 53],
+  ["2027-02-01", 12, 61, 10, 2023, ["seq", 76, 173], 1853, 21]
 ];
 
 const CUTOFFS = RAW.map(([date, gu, einzel, rw, rwYear, sonst, faehig, befoerdert]) => {
@@ -3375,12 +3415,13 @@ function init() {
       $("s-erprobung-jahr").value = String(erpYear);
     }
     if (eff.auswahl) {
+      const ausList = getAuswahlList(eff);
       $("s-einzel").value = String(randInt(50, 75));
       $("s-rw").value = String(randInt(8, 14));
-      if (eff.auswahl.hasSonst) {
+      if (ausList.some((a) => a.hasSonst)) {
         $("s-sb").checked = Math.random() < 0.2;
       }
-      if (eff.auswahl.sonstMinAllgMonths) {
+      if (ausList.some((a) => a.sonstMinAllgMonths)) {
         const maxAllgYear = Math.max(1995, Math.min(jahr - 4, startYear - 5));
         $("s-allg-monat").value = pick(["3", "9"]);
         $("s-allg-jahr").value = String(Math.max(1970, randInt(1995, maxAllgYear)));
@@ -3442,6 +3483,7 @@ function selfTest() {
   const nov2026 = CUTOFFS.find((c) => c.date === "2026-11-01");
   const dez2026 = CUTOFFS.find((c) => c.date === "2026-12-01");
   const jan2027 = CUTOFFS.find((c) => c.date === "2027-01-01");
+  const feb2027 = CUTOFFS.find((c) => c.date === "2027-02-01");
   const person = (gu, einzel, rw, disabled, a9, allg) => ({ gu, einzel, rw, disabled, a9Months: a9, allgMonths: allg, inA9: true });
   assert(explain(person(14, 50, 1, false, 0, 0), oct2026).ok, "über GU");
   assert(!explain(person(12, 80, 16, true, 200, 300), oct2026).ok, "unter GU");
@@ -3476,6 +3518,15 @@ function selfTest() {
   assert(explain(person(12, 61, 10, false, 98, 179), jan2027).ok, "jan exakt 98 Mo A9 und 179 Mo allg. DZ");
   assert(!explain(person(12, 61, 10, false, 98, 178), jan2027).ok, "jan exakt 98 Mo A9 unter 179 Mo allg. DZ");
   assert(!explain(person(12, 61, 10, false, 97, 400), jan2027).ok, "jan unter 98 Mo A9");
+  assert(feb2027 && feb2027.gu === 12 && feb2027.einzel === 61 && feb2027.rw === 10 && feb2027.rwYear === 2023 && feb2027.rule.t === "seq" && feb2027.rule.a9 === 76 && feb2027.rule.allg === 173, "Feb 2027 Grenze");
+  assert(feb2027.faehig === 1853 && feb2027.befoerdert === 21, "Feb 2027 Zahlen");
+  assert(explain(person(13, 1, 1, false, 0, 0), feb2027).ok, "feb über GU");
+  assert(!explain(person(12, 60, 16, true, 200, 300), feb2027).ok, "feb unter Einzel");
+  assert(explain(person(12, 61, 10, true, 0, 0), feb2027).ok, "feb schwerbehindert");
+  assert(explain(person(12, 61, 10, false, 77, 150), feb2027).ok, "feb über 76 Mo A9 überspringt allg. DZ");
+  assert(explain(person(12, 61, 10, false, 76, 173), feb2027).ok, "feb exakt 76 Mo A9 und 173 Mo allg. DZ");
+  assert(!explain(person(12, 61, 10, false, 76, 172), feb2027).ok, "feb exakt 76 Mo A9 unter 173 Mo allg. DZ");
+  assert(!explain(person(12, 61, 10, false, 75, 400), feb2027).ok, "feb unter 76 Mo A9");
   assert(referenceFor(2026, 11).date === "2023-11-01", "Vergleich November");
   assert(warteMonate(16) === 36 && warteMonate(11) === 54 && warteMonate(9) === 72 && warteMonate(5) === 84, "Wartezeit");
   assert(beurteilungYear(2023, 9) === 2020 && beurteilungYear(2023, 10) === 2023 && beurteilungYear(2026, 10) === 2026, "Zyklus");
@@ -3517,10 +3568,12 @@ function selfTest() {
   assert(formatDE(addMonths(2021, 10, 45)) === "01.07.2025", "45 Monate");
   const a10Path = byId("qe2-a10");
   const a11Path = byId("qe2-a11");
-  assert(a10Path && a10Path.auswahl && a10Path.auswahl.date === "2027-01-01" && a10Path.auswahl.gu === 11 && a10Path.auswahl.einzel === 57 && a10Path.auswahl.sonstMinAllgMonths === 268, "A10 Auswahl Konfiguration");
-  assert(a10Path.auswahlHistorie && a10Path.auswahlHistorie.length === 2, "A10 Auswahl Historie");
-  assert(a11Path && a11Path.auswahl && a11Path.auswahl.date === "2027-01-01" && a11Path.auswahl.gu === 10 && a11Path.auswahl.einzel === 51 && a11Path.auswahl.rw === 10 && a11Path.auswahl.sonstMinAmtMonths === 67, "A11 Auswahl Konfiguration");
-  assert(a11Path.auswahlHistorie && a11Path.auswahlHistorie.length === 2, "A11 Auswahl Historie");
+  assert(a10Path && a10Path.auswahl && a10Path.auswahl.date === "2027-02-01" && a10Path.auswahl.gu === 11 && a10Path.auswahl.einzel === 57 && a10Path.auswahl.rw === 9 && a10Path.auswahl.hasSonst === false && a10Path.auswahl.faehig === 58 && a10Path.auswahl.befoerdert === 20, "A10 Auswahl Konfiguration");
+  assert(a10Path.auswahlHistorie && a10Path.auswahlHistorie.length === 3, "A10 Auswahl Historie");
+  assert(a11Path && a11Path.auswahl && a11Path.auswahl.date === "2027-02-01" && a11Path.auswahl.gu === 10 && a11Path.auswahl.einzel === 51 && a11Path.auswahl.rw === 10 && a11Path.auswahl.hasSonst === false && a11Path.auswahl.faehig === 47 && a11Path.auswahl.befoerdert === 38, "A11 Auswahl Konfiguration");
+  assert(a11Path.auswahlHistorie && a11Path.auswahlHistorie.length === 3, "A11 Auswahl Historie");
+  const a10Jan = a10Path.auswahlHistorie[1];
+  const a11Jan = a11Path.auswahlHistorie[1];
   const simpleInput = (gu, einzel, rw, sb, a9Monate, start, allgMonate, allgStart) => ({
     gu, einzel, rw, sb, a9Monate, start: start || { y: 2021, m: 10 }, allgMonate: allgMonate !== undefined ? allgMonate : null, allgStart: allgStart || null, status: true, missing: []
   });
@@ -3532,16 +3585,17 @@ function selfTest() {
   assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, null, false, null)).ok === null, "A10 Einzel gleich ohne RW");
   assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 10, false, null)).ok === true, "A10 über RW");
   assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 8, false, null)).ok === false, "A10 unter RW");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, true, null)).ok === true, "A10 RW gleich schwerbehindert");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 55, null, 200)).ok === true, "A10 über 54 Monate A9Z überspringt allg. DZ");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54)).ok === null, "A10 exakt 54 Monate A9Z ohne allg. DZ offen");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54, null, 268)).ok === true, "A10 exakt 54 Monate A9Z und 268 Monate allg. DZ");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54, null, 267)).ok === false, "A10 exakt 54 Monate A9Z unter 268 Monate allg. DZ");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 53, null, 400)).ok === false, "A10 unter 54 Monate A9Z verfehlt");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2021, m: 10 })).ok === true, "A10 automatisch aus Beförderungsdatum 63 Monate erfüllt");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 7 }, null, { y: 2004, m: 9 })).ok === true, "A10 automatisch 54 Monate A9Z und 268 Monate allg. DZ erfüllt");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 7 }, null, { y: 2004, m: 10 })).ok === false, "A10 automatisch 54 Monate A9Z und 267 Monate allg. DZ verfehlt");
-  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 8 })).ok === false, "A10 automatisch aus Beförderungsdatum 53 Monate verfehlt");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2025, m: 1 })).ok === true, "A10 Feb 2027 RW gleich ohne sonstige Hürde");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, true, null), a10Jan).ok === true, "A10 Jan 2027 RW gleich schwerbehindert");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 55, null, 200), a10Jan).ok === true, "A10 Jan 2027 über 54 Monate A9Z überspringt allg. DZ");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54), a10Jan).ok === null, "A10 Jan 2027 exakt 54 Monate A9Z ohne allg. DZ offen");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54, null, 268), a10Jan).ok === true, "A10 Jan 2027 exakt 54 Monate A9Z und 268 Monate allg. DZ");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 54, null, 267), a10Jan).ok === false, "A10 Jan 2027 exakt 54 Monate A9Z unter 268 Monate allg. DZ");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, 53, null, 400), a10Jan).ok === false, "A10 Jan 2027 unter 54 Monate A9Z verfehlt");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2021, m: 10 }), a10Jan).ok === true, "A10 Jan 2027 automatisch aus Beförderungsdatum 63 Monate erfüllt");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 7 }, null, { y: 2004, m: 9 }), a10Jan).ok === true, "A10 Jan 2027 automatisch 54 Monate A9Z und 268 Monate allg. DZ erfüllt");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 7 }, null, { y: 2004, m: 10 }), a10Jan).ok === false, "A10 Jan 2027 automatisch 54 Monate A9Z und 267 Monate allg. DZ verfehlt");
+  assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 8 }), a10Jan).ok === false, "A10 Jan 2027 automatisch aus Beförderungsdatum 53 Monate verfehlt");
   assert(evalSimpleAuswahl(a10Path, simpleInput(11, 57, 9, false, null, { y: 2022, m: 6 }), a10Path.auswahlHistorie[0]).ok === true, "A10 Dez 2026 mit 54 Monaten erfüllt");
   assert(evalSimpleAuswahl(a11Path, simpleInput(11, null, null, false, null)).ok === true, "A11 über GU");
   assert(evalSimpleAuswahl(a11Path, simpleInput(9, null, null, false, null)).ok === false, "A11 unter GU");
@@ -3551,13 +3605,14 @@ function selfTest() {
   assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, null, false, null)).ok === null, "A11 Einzel gleich ohne RW");
   assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 11, false, null)).ok === true, "A11 über RW");
   assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 9, false, null)).ok === false, "A11 unter RW");
-  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, true, null, { y: 2025, m: 1 })).ok === true, "A11 RW gleich schwerbehindert");
-  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, false, null, { y: 2021, m: 6 })).ok === true, "A11 RW gleich 67 Monate A10 erfüllt");
-  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, false, null, { y: 2021, m: 7 })).ok === false, "A11 RW gleich 66 Monate A10 verfehlt");
+  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, false, null, { y: 2025, m: 1 })).ok === true, "A11 Feb 2027 RW gleich ohne sonstige Hürde");
+  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, true, null, { y: 2025, m: 1 }), a11Jan).ok === true, "A11 Jan 2027 RW gleich schwerbehindert");
+  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, false, null, { y: 2021, m: 6 }), a11Jan).ok === true, "A11 Jan 2027 RW gleich 67 Monate A10 erfüllt");
+  assert(evalSimpleAuswahl(a11Path, simpleInput(10, 51, 10, false, null, { y: 2021, m: 7 }), a11Jan).ok === false, "A11 Jan 2027 RW gleich 66 Monate A10 verfehlt");
   assert(evalSimpleAuswahl(a11Path, simpleInput(11, 53, 11, false, null), a11Path.auswahlHistorie[0]).ok === true, "A11 Dez 2026 erfüllt");
   assert(evalSimpleAuswahl(a11Path, simpleInput(11, 53, 10, false, null), a11Path.auswahlHistorie[0]).ok === false, "A11 Dez 2026 unter RW");
   assert($("einzel") && $("s-einzel") && $("s-allg-monat") && $("s-allg-jahr"), "einzel and allg selects exist");
-  assert($("historie").innerHTML.indexOf("01.01.2027") >= 0 && $("historie").innerHTML.indexOf("01.01.2027") < $("historie").innerHTML.indexOf("01.09.2023"), "Historie beginnt mit dem neuesten Stichtag");
+  assert($("historie").innerHTML.indexOf("01.02.2027") >= 0 && $("historie").innerHTML.indexOf("01.02.2027") < $("historie").innerHTML.indexOf("01.01.2027") && $("historie").innerHTML.indexOf("01.01.2027") < $("historie").innerHTML.indexOf("01.09.2023"), "Historie beginnt mit dem neuesten Stichtag");
 
   const a12Path = byId("qe3-a12");
   assert(a12Path && !a12Path.beta, "A12 ohne Beta");

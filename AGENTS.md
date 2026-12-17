@@ -23,7 +23,7 @@ In `index.html`, neueste Fassung zuerst. Pro Kalendertag höchstens eine Version
 </section>
 ```
 
-Aktueller Stand: **Version 1.8** seit dem 10. November 2026. Eine weitere sichtbare Änderung an diesem Tag ergänzt die Stichpunkte von 1.8. Die nächste Nummer ist 1.9, am ersten späteren Tag mit einer sichtbaren Änderung.
+Aktueller Stand: **Version 2.1** seit dem 17. Dezember 2026. Eine weitere sichtbare Änderung an diesem Tag ergänzt die Stichpunkte von 2.1. Die nächste Nummer ist 2.2, am ersten späteren Tag mit einer sichtbaren Änderung.
 
 ## Veröffentlichen
 
